@@ -40,6 +40,7 @@ EG4 Monitor Center ──(your login, once per report)──► Home Assistant
 
 - [GitHub repository](https://github.com/papac0rn/ha-eg4-solar-report)
 - [Report a problem](https://github.com/papac0rn/ha-eg4-solar-report/issues)
+- [Buy Me a Coffee](https://buymeacoffee.com/papac0rn)
 
 ## Credits
 
