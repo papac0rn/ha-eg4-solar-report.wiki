@@ -1,11 +1,11 @@
 # Dashboard Guide
 
-## One press: Create Dashboard
+## Where the report goes
 
-Settings → Devices & services → **EG4 Solar Report** → your station → **Create Dashboard**.
+The last setup screen asks where to put it: a new **Solar Report** dashboard in the sidebar, a **Solar Report tab** on a
+dashboard you already have, or nowhere. Change it any time under **Configure → Report location**.
 
-A **Solar Report** dashboard appears in the sidebar, built only from cards that come with Home Assistant, so there is
-nothing else to install. From the top:
+It's built only from cards that come with Home Assistant, so there is nothing else to install. From the top:
 
 1. **Verdict**: a green, amber or red box with the one-sentence answer and status chips
 2. **Report controls**: period (Today or 7 days), end date, Generate Report, last run
@@ -18,8 +18,14 @@ nothing else to install. From the top:
 9. **What to do**: the numbered action list
 10. **All checks**: the 21 checks and their results
 
-Pressing the button again rebuilds this dashboard. It never touches your other dashboards, so if you customise the
-Solar Report page, don't press it again (or copy your changes first).
+The **Create Dashboard** button (device page, under Configuration) rebuilds the report in the chosen place. On a tab it
+only replaces the Solar Report tab, never your other tabs. If you customise the report page, don't press it again (or
+copy your changes first).
+
+## Diagnostics is not the report
+
+**Download diagnostics** saves a technical file for bug reports (logins and serials hidden). The report itself is the
+dashboard page.
 
 ## The charts
 

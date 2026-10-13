@@ -100,12 +100,21 @@ from your battery itself. You only see this screen if neither reports them.
 | Nominal grid voltage | **240** for US homes |
 | High-voltage Watch / Act | Leave at **254 / 264 V** unless your inverter's over-voltage trip is set differently |
 
-Click **Submit**. Done.
+Click **Submit**.
 
-## Step 5: Make the dashboard
+### Screen 7: Where should the report go?
 
-Settings → Devices & services → **EG4 Solar Report** → click your station → under **Configuration**, press
-**Create Dashboard**. A **Solar Report** page appears in the sidebar. See the [[Dashboard Guide]].
+| Choice | What happens |
+|---|---|
+| **A new Solar Report dashboard in the sidebar** | The easiest. A **Solar Report** entry appears in the sidebar. |
+| **A tab on** one of your dashboards | The report is added as a **Solar Report** tab at the end of that dashboard. Your other tabs aren't touched, and a copy of the dashboard as it was is kept. |
+| **Don't add it to a dashboard** | For people building their own cards. |
+
+Click **Submit**. A notification tells you where the report went.
+
+## Step 5: Find the report
+
+Open the dashboard you picked (or **Solar Report** in the sidebar). To move it later: Settings → Devices & services → EG4 Solar Report → **Configure** → **Report location**. The **Create Dashboard** button (on the device page, under Configuration) rebuilds it in that place if you ever delete it.
 
 ## Step 6: Run your first report
 
