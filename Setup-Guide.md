@@ -41,6 +41,12 @@ The setup asks a few questions. Most answers are already filled in; you can usua
 
 ### Screen 1: EG4 Monitor Center account
 
+If you already have the **EG4 Web Monitor** integration, you're first asked to choose:
+
+- **Use my EG4 Web Monitor account**: the easy one. Nothing to type; it signs in with the account EG4 Web Monitor already uses.
+- **Enter a username and password**: type them yourself (the table below).
+
+
 | Field | What to enter |
 |---|---|
 | Server | **EG4 Monitor Center (US)** for most owners. Pick a Luxpower server only if that's the site you log in to. |

@@ -41,6 +41,11 @@ EG4 Monitor Center ──(your login, once per report)──► Home Assistant
 - [GitHub repository](https://github.com/papac0rn/ha-eg4-solar-report)
 - [Report a problem](https://github.com/papac0rn/ha-eg4-solar-report/issues)
 
+## Credits
+
+- [pylxpweb](https://github.com/joyfulhouse/pylxpweb) by joyfulhouse: the EG4 Monitor Center client, the export parser and the fault and warning code names
+- [EG4 Web Monitor](https://github.com/joyfulhouse/eg4_web_monitor) by joyfulhouse: the battery details and, optionally, the EG4 account this report reuses
+
 ## Disclaimer
 
 Unofficial access to the EG4 Monitor Center. Not affiliated with or endorsed by EG4 Electronics. It may break if EG4
