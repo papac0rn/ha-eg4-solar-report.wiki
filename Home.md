@@ -1,0 +1,47 @@
+# EG4 Solar Report
+
+**Is my solar system healthy?** EG4 Solar Report answers that in plain English, inside Home Assistant.
+
+It downloads your EG4 inverter's own log from the EG4 Monitor Center, runs 21 checks on it, and gives you one of three
+answers:
+
+| | Means | Example |
+|---|---|---|
+| 🟢 **Healthy** | Nothing needs you | A normal sunny week |
+| 🟡 **Watch** | Worth keeping an eye on | Grid voltage close to the trip point on one afternoon |
+| 🔴 **Act** | Something needs attention | A battery pack offline |
+
+Every finding says what was seen, why it matters, and **what to do**.
+
+## Start here
+
+1. **[[Setup Guide]]**: install it and answer the setup screens (about 10 minutes, no YAML)
+2. **[[Dashboard Guide]]**: the one-press dashboard, and how to add the report to your own dashboards
+3. **[[Checks Explained]]**: what each of the 21 checks looks at, and how codes are judged
+4. **[[Troubleshooting]]**: when something doesn't work
+
+## How it works
+
+```
+EG4 Monitor Center ──(your login, once per report)──► Home Assistant
+   inverter log, every 4 min                           EG4 Solar Report
+                                                        ├─ 21 checks → Healthy / Watch / Act
+                                                        ├─ findings + "What to do"
+                                                        ├─ alarm, temperature and MPPT panels
+                                                        └─ 7 charts
+```
+
+- It reads the same log you can export by hand from the Monitor Center website, so nothing extra is installed on the
+  inverter.
+- It runs when you press **Generate Report**, weekly on a day you pick, or after a grid outage.
+- If you already use the **EG4 Web Monitor** integration, keep it. This one reads your battery size and settings from it.
+
+## Quick links
+
+- [GitHub repository](https://github.com/papac0rn/ha-eg4-solar-report)
+- [Report a problem](https://github.com/papac0rn/ha-eg4-solar-report/issues)
+
+## Disclaimer
+
+Unofficial access to the EG4 Monitor Center. Not affiliated with or endorsed by EG4 Electronics. It may break if EG4
+changes their website.

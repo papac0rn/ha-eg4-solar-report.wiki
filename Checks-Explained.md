@@ -1,0 +1,79 @@
+# Checks Explained
+
+Every report runs the same 21 checks. Each one is rated:
+
+- 🟢 **OK**: passed
+- 🔵 **Info**: worth knowing, nothing to do
+- 🟡 **Watch**: keep an eye on it
+- 🔴 **Act**: needs attention
+
+The overall verdict is the worst rating: any Act makes the report **Act**, any Watch makes it **Watch**, otherwise it's
+**Healthy**.
+
+## Grid
+
+| Check | What it looks at | Rated |
+|---|---|---|
+| Outages and blips | Samples where the grid was missing | Watch if there were any |
+| Transient-failure signature | Warnings W016, W017 and W018 (no grid, voltage and frequency out of range) | Act |
+| High grid voltage | Peak line voltage, hours over the Watch level (254 V), and how voltage rises with export | Watch over 254 V; Act at the trip level (264 V), or over 254 V on 3+ days for 5+ hours |
+| Low grid voltage | Lowest line voltage while the grid was up | Watch under 92 % of nominal, Act under 88 % |
+| Grid frequency | Range of grid frequency | Watch beyond ±0.5 Hz, Act beyond ±0.7 Hz |
+
+High voltage while exporting is common at the end of a long line. The report fits how many volts rise per kW you
+export, and the voltage with no export, so you can tell your utility "about 248 V with no export, 0.76 V more per kW".
+
+## Battery
+
+| Check | What it looks at | Rated |
+|---|---|---|
+| Pack-dropout signature | Warnings W004 and W027 together (battery blocked plus battery open circuit) | Act |
+| All packs online | The BMS discharge limit. It drops by one pack's worth when a pack goes offline. | Act, with how many packs were online and when the missing one came back |
+| Cell balance | Gap between the highest and lowest cell, and one-sample dips that can't be real | Watch for a dip; Watch over 100 mV, Act over 200 mV |
+| Cell voltage limits | Highest and lowest cell against 3.65 V | Watch within 20 mV of the limit, Act at it |
+| Cell temperature | Cell temperatures, and charging below freezing | Watch and Act levels in Configure |
+| State of health | The BMS's SOH | Watch under 90 %, Act under 80 % |
+| Grid carrying load while the battery sits out | Big loads (9 kW or more, like an EV charger) carried by the grid | Info if the grid supplied a lot during them |
+
+## Inverter
+
+| Check | What it looks at | Rated |
+|---|---|---|
+| Fault codes | Every fault bit (E000–E031), decoded | See *How codes are judged* |
+| Warning codes | Every warning bit (W000–W031), decoded | See *How codes are judged* |
+| Heatsink temperature | Peak heatsink temperature, and heatsink 1's overnight temperature against heatsinks 2 and 3 | Watch at 95 °C (203 °F), Act at 105 °C (221 °F); Watch if heatsink 1 sits 3 °C (5.4 °F) or more above the others overnight with no solar, which points to airflow or a fan |
+| Output ceiling | Minutes at the inverter's AC limit | Watch at an hour or more |
+| MPPT current | Each string's current against its MPPT input limit | Info near the limit, Watch over it |
+| PV string voltage | Highest string voltage against the input limit | Watch at 95 %, Act at 100 % |
+
+## Arrays and data
+
+| Check | What it looks at | Rated |
+|---|---|---|
+| Array balance | Low days: did all arrays drop together (cloud) or just one (a problem)? | Info for weather, Watch for one array |
+| Logger gaps | Missing samples | Info for short gaps, Watch for long ones |
+| Energy counter cross-check | Daily counters added up against the lifetime counters | OK within 0.5 % |
+
+## How codes are judged
+
+Every fault, warning and BMS code is decoded into a name, a plain meaning, likely causes and what to do. Then each one
+is judged:
+
+- **One-off (transient):** seen once or twice, for 10 minutes or less. If it happened during a grid event, a voltage
+  swing or the sunrise mode change, it's **OK**, for example "W017 for 4 min during a grid voltage excursion, cleared on
+  its own". With no reason around it, it's **Info**.
+- **Repeating (persistent):** three or more times, or lasting over 30 minutes. It gets that code's rating, usually
+  Act.
+- **Unknown:** a code not in the table is shown as "Unknown code" and rated **Watch**. It's never ignored.
+
+The status chips at the top of the report come from the same judgement as the alarm panel, so they always agree.
+
+## Notes
+
+Besides the checks, the report adds notes such as your overnight baseload, a morning when the battery hit its floor,
+and a drift in one array's share of the harvest as the seasons change. Notes are Info.
+
+## Known issues
+
+If you already know about something, for example high line voltage your utility is working on, add its check ID under
+Configure → **Known issues** (for example `grid_high_voltage`). It's then reported as Info instead of Watch or Act.

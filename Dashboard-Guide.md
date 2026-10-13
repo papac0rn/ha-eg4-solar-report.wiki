@@ -1,0 +1,80 @@
+# Dashboard Guide
+
+## One press: Create Dashboard
+
+Settings → Devices & services → **EG4 Solar Report** → your station → **Create Dashboard**.
+
+A **Solar Report** dashboard appears in the sidebar, built only from cards that come with Home Assistant, so there is
+nothing else to install. From the top:
+
+1. **Verdict**: a green, amber or red box with the one-sentence answer and status chips
+2. **Report controls**: period (Today or 7 days), end date, Generate Report, last run
+3. **Readout**: harvest per MPPT, house load, export, import, value, battery, grid volts, heatsink
+4. **Alarm status**: fault codes, warning codes, BMS alarms, packs online, grid events, over-voltage hours
+5. **Temperatures**: heatsinks, inverter, battery and cells, with min, typical and max
+6. **Day by day**: one row per day, with a total
+7. **Findings**: what was seen, and what to do
+8. **Seven charts**
+9. **What to do**: the numbered action list
+10. **All checks**: the 21 checks and their results
+
+Pressing the button again rebuilds this dashboard. It never touches your other dashboards, so if you customise the
+Solar Report page, don't press it again (or copy your changes first).
+
+## The charts
+
+| Entity | Chart |
+|---|---|
+| `image.<station>_chart_harvest` | Daily harvest, stacked by MPPT |
+| `image.<station>_chart_energy` | Daily house load, export and import |
+| `image.<station>_chart_pv_ac` | Solar (DC) vs. inverter AC output, with the AC ceiling |
+| `image.<station>_chart_grid_voltage` | Line voltage with the watch and trip lines |
+| `image.<station>_chart_soc` | Battery state of charge, with its floor |
+| `image.<station>_chart_cell_voltage` | Highest and lowest cell voltage |
+| `image.<station>_chart_temperatures` | Heatsinks and battery temperature |
+
+They're redrawn every time a report runs. To add one to any dashboard:
+
+```yaml
+type: picture-entity
+entity: image.my_station_chart_harvest
+show_name: false
+show_state: false
+```
+
+## A small verdict card for your main dashboard
+
+```yaml
+type: markdown
+content: >
+  {% set s = states('sensor.my_station_report') %}
+  <ha-alert alert-type="{{ {'healthy':'success','watch':'warning','act':'error'}.get(s, 'info') }}"
+  title="Solar: {{ s | upper }}">{{ state_attr('sensor.my_station_report', 'summary') }}</ha-alert>
+```
+
+Replace `my_station` with your station's name as it appears in your entity IDs.
+
+## Your own notification automation
+
+Every finished report fires the event `eg4_solar_report_generated`. Its data includes `verdict`, `range`, `counts` and
+`new_findings` (findings that weren't in the previous report). For example, to push only new Act findings:
+
+```yaml
+alias: Solar report act alert
+triggers:
+  - trigger: event
+    event_type: eg4_solar_report_generated
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.new_findings | selectattr('severity', 'eq', 'act') | list | count > 0 }}"
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: "Solar report: {{ trigger.event.data.verdict }}"
+      message: >
+        {{ trigger.event.data.new_findings | selectattr('severity', 'eq', 'act')
+           | map(attribute='title') | join(', ') }}
+```
+
+If you use your own automation like this, leave the integration's own **Notify service** option empty so you don't
+get two pushes.
