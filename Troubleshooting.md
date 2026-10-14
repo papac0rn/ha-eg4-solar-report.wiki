@@ -18,6 +18,7 @@
 | **"Sign in again" appears under Settings → Repairs or Devices** | Your EG4 password changed. Click it and enter the new one. |
 | **Today's report shows only part of the day** | The Monitor Center has data up to its last upload. The table shows "through HH:MM". |
 | **A report after an outage didn't run** | Check Configure: "Report after a grid outage" is on, and the off-grid sensor is picked. It runs 45 minutes after the grid returns. |
+| **The report tab shows "Configuration error" / "Custom element doesn't exist"** | Fully close and reopen the Home Assistant app (or refresh the browser) after installing or updating. If your dashboard resources are managed in YAML, add `/eg4_solar_report_static/eg4-solar-report-card.js` as a `module` resource yourself. |
 | **Charts show "Generate a report to see this chart"** | No report has run since Home Assistant started. Press Generate Report. |
 | **Battery size looks wrong** | Configure → Usable battery capacity. Enter the right number, or 0 to work it out from the data. |
 | **Temperatures are in the wrong unit** | Configure → Temperature unit → °F or °C. |
