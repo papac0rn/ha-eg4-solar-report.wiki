@@ -16,7 +16,7 @@ The overall verdict is the worst rating: any Act makes the report **Act**, any W
 |---|---|---|
 | Outages and blips | Samples where the grid was missing | Watch if there were any |
 | Transient-failure signature | Warnings W016, W017 and W018 (no grid, voltage and frequency out of range) | Act |
-| High grid voltage | Peak line voltage, hours over the Watch level (254 V), and how voltage rises with export | Watch over 254 V; Act at the trip level (264 V), or over 254 V on 3+ days for 5+ hours |
+| High grid voltage | Peak line voltage and how far it is below the inverter's over-voltage trip (264 V), hours over the 254 V ANSI service limit (for reference only), and how voltage rises with export | Watch from 260 V (within 4 V of the trip); Act at the trip, or on a W017 grid over-voltage code |
 | Low grid voltage | Lowest line voltage while the grid was up | Watch under 92 % of nominal, Act under 88 % |
 | Grid frequency | Range of grid frequency | Watch beyond ±0.5 Hz, Act beyond ±0.7 Hz |
 
@@ -41,7 +41,7 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 |---|---|---|
 | Fault codes | Every fault bit (E000–E031), decoded | See *How codes are judged* |
 | Warning codes | Every warning bit (W000–W031), decoded | See *How codes are judged* |
-| Heatsink temperature | Peak heatsink temperature, and heatsink 1's overnight temperature against heatsinks 2 and 3 | Watch at 95 °C (203 °F), Act at 105 °C (221 °F); Watch if heatsink 1 sits 3 °C (5.4 °F) or more above the others overnight with no solar, which points to airflow or a fan |
+| Heatsink temperature | Peak heatsink temperature. Heatsink 1 running a few degrees warmer than 2 and 3 overnight is shown for reference; it's normal, because heatsink 1 carries battery current | Watch at 95 °C (203 °F), Act at 105 °C (221 °F), or Act on a W013 / E025 temperature code |
 | Output ceiling | Minutes at the inverter's AC limit | Watch at an hour or more |
 | MPPT current | Each string's current against its MPPT input limit | Info near the limit, Watch over it |
 | PV string voltage | Highest string voltage against the input limit | Watch at 95 %, Act at 100 % |

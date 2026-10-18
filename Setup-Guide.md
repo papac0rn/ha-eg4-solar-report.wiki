@@ -98,7 +98,7 @@ from your battery itself. You only see this screen if neither reports them.
 | Monthly service charge | Your fixed monthly charge. It's left out of the "solar value" figure. |
 | Utility name | Optional. Used in advice like "ask your utility about line voltage". |
 | Nominal grid voltage | **240** for US homes |
-| High-voltage Watch / Act | Leave at **254 / 264 V** unless your inverter's over-voltage trip is set differently |
+| High-voltage Watch / Act | Leave at **260 / 264 V** unless your inverter's over-voltage trip is set differently. Both can be changed later under Configure |
 
 Click **Submit**.
 
