@@ -16,7 +16,7 @@ The overall verdict is the worst rating: any Act makes the report **Act**, any W
 |---|---|---|
 | Outages and blips | Samples where the grid was missing | Watch if there were any |
 | Transient-failure signature | Warnings W016, W017 and W018 (no grid, voltage and frequency out of range) | Act |
-| High grid voltage | Peak line voltage and how far it is below the inverter's over-voltage trip (264 V), hours over the 254 V ANSI service limit (for reference only), and how voltage rises with export | Watch from 260 V (within 4 V of the trip); Act at the trip, or on a W017 grid over-voltage code |
+| High grid voltage | Peak line voltage against your inverter's own over-voltage trip, read from the inverter (each stage's voltage and time, the 10-minute moving-average limit, the reconnect window, and the volt-watt curve when it has one). Hours over the 254 V ANSI service limit are listed for reference | Watch from 4 V under the trip, or when the 10-minute average gets within 2 V of the moving-average limit; Act at the trip, or on a W017 grid over-voltage code. If the settings can't be read, 264 V is assumed and the report says so |
 | Low grid voltage | Lowest line voltage while the grid was up | Watch under 92 % of nominal, Act under 88 % |
 | Grid frequency | Range of grid frequency | Watch beyond ±0.5 Hz, Act beyond ±0.7 Hz |
 
