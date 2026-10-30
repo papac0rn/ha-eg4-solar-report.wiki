@@ -16,7 +16,7 @@ It's built only from cards that come with Home Assistant, so there is nothing el
 7. **Findings**: what was seen, and what to do
 8. **Seven charts**
 9. **What to do**: the numbered action list
-10. **All checks**: the 21 checks and their results
+10. **All checks**: the 22 checks and their results
 
 The **Create Dashboard** button (device page, under Configuration) rebuilds the report in the chosen place. On a tab it
 only replaces the Solar Report tab, never your other tabs. If you customise the report page, don't press it again (or

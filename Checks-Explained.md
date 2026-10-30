@@ -1,6 +1,6 @@
 # Checks Explained
 
-Every report runs the same 21 checks. Each one is rated:
+Every report runs the same 22 checks. Each one is rated:
 
 - 🟢 **OK**: passed
 - 🔵 **Info**: worth knowing, nothing to do
@@ -50,7 +50,8 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 
 | Check | What it looks at | Rated |
 |---|---|---|
-| Array balance | Low days: did all arrays drop together (cloud) or just one (a problem)? | Info for weather, Watch for one array |
+| Array balance | Each array against its own usual output at the same time of day, in clear sun only (MPPT1 is the reference). East and West see cloud at different times, so daily totals aren't compared | Watch when one array is under 60 % of usual for 30 minutes on two days in a row while the others hold; Info for one-day or all-together dips |
+| Open string | A string reading under 50 V for 30 minutes while another array is above 300 V and making over 1 kW | Act |
 | Logger gaps | Missing samples | Info for short gaps, Watch for long ones |
 | Energy counter cross-check | Daily counters added up against the lifetime counters | OK within 0.5 % |
 

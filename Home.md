@@ -2,7 +2,7 @@
 
 **Is my solar system healthy?** EG4 Solar Report answers that in plain English, inside Home Assistant.
 
-It downloads your EG4 inverter's own log from the EG4 Monitor Center, runs 21 checks on it, and gives you one of three
+It downloads your EG4 inverter's own log from the EG4 Monitor Center, runs 22 checks on it, and gives you one of three
 answers:
 
 | | Means | Example |
@@ -17,7 +17,7 @@ Every finding says what was seen, why it matters, and **what to do**.
 
 1. **[[Setup Guide]]**: install it and answer the setup screens (about 10 minutes, no YAML)
 2. **[[Dashboard Guide]]**: the one-press dashboard, and how to add the report to your own dashboards
-3. **[[Checks Explained]]**: what each of the 21 checks looks at, and how codes are judged
+3. **[[Checks Explained]]**: what each of the 22 checks looks at, and how codes are judged
 4. **[[Troubleshooting]]**: when something doesn't work
 
 ## How it works
@@ -25,7 +25,7 @@ Every finding says what was seen, why it matters, and **what to do**.
 ```
 EG4 Monitor Center ──(your login, once per report)──► Home Assistant
    inverter log, every 4 min                           EG4 Solar Report
-                                                        ├─ 21 checks → Healthy / Watch / Act
+                                                        ├─ 22 checks → Healthy / Watch / Act
                                                         ├─ findings + "What to do"
                                                         ├─ alarm, temperature and MPPT panels
                                                         └─ 7 charts
