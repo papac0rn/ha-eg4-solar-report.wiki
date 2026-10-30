@@ -41,10 +41,7 @@ The setup asks a few questions. Most answers are already filled in; you can usua
 
 ### Screen 1: EG4 Monitor Center account
 
-If you already have the **EG4 Web Monitor** integration, you're first asked to choose:
-
-- **Use my EG4 Web Monitor account**: the easy one. Nothing to type; it signs in with the account EG4 Web Monitor already uses.
-- **Enter a username and password**: type them yourself (the table below).
+Enter your own EG4 Monitor Center account. It's the same login you use on the Monitor Center website (if you also use the EG4 Web Monitor integration, it's the account you gave that one too).
 
 
 | Field | What to enter |
@@ -114,7 +111,7 @@ Click **Submit**. A notification tells you where the report went.
 
 ## Step 5: Find the report
 
-Open the dashboard you picked (or **Solar Report** in the sidebar). To move it later: Settings → Devices & services → EG4 Solar Report → **Configure** → **Report location**. The **Create Dashboard** button (on the device page, under Configuration) rebuilds it in that place if you ever delete it.
+Open the dashboard you picked (or **Solar Report** in the sidebar). To move it later: Settings → Devices & services → EG4 Solar Report → **Configure** → **Report location**. If you ever delete it, put it back by opening **Configure** and saving: the report is placed again where you chose. The **Create Dashboard** button (on the device page, under Configuration) only creates or rebuilds the integration's own **Solar Report** dashboard; it never edits your other dashboards.
 
 ## Step 6: Run your first report
 

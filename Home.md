@@ -45,7 +45,7 @@ EG4 Monitor Center ──(your login, once per report)──► Home Assistant
 ## Credits
 
 - [pylxpweb](https://github.com/joyfulhouse/pylxpweb) by joyfulhouse: the EG4 Monitor Center client, the export parser and the fault and warning code names
-- [EG4 Web Monitor](https://github.com/joyfulhouse/eg4_web_monitor) by joyfulhouse: the battery details and, optionally, the EG4 account this report reuses
+- [EG4 Web Monitor](https://github.com/joyfulhouse/eg4_web_monitor) by joyfulhouse: the battery details this report reads from its sensors
 
 ## Disclaimer
 

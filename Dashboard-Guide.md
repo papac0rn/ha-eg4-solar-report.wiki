@@ -18,9 +18,10 @@ It's built only from cards that come with Home Assistant, so there is nothing el
 9. **What to do**: the numbered action list
 10. **All checks**: the 22 checks and their results
 
-The **Create Dashboard** button (device page, under Configuration) rebuilds the report in the chosen place. On a tab it
-only replaces the Solar Report tab, never your other tabs. If you customise the report page, don't press it again (or
-copy your changes first).
+The **Create Dashboard** button (device page, under Configuration) creates or rebuilds the integration's own **Solar
+Report** dashboard, and nothing else: any user can press a button, so it never edits a dashboard you made. If your
+report is a tab on one of your dashboards, rebuild it from **Configure** instead: saving the settings puts the Solar
+Report tab back (only that tab, never your other tabs). If you customise the report page, copy your changes first.
 
 ## Diagnostics is not the report
 
