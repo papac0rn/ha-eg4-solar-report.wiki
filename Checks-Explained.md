@@ -28,7 +28,7 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 | Check | What it looks at | Rated |
 |---|---|---|
 | Pack-dropout signature | Warnings W004 and W027 together (battery blocked plus battery open circuit) | Act |
-| All packs online | The BMS discharge limit. It drops by one pack's worth when a pack goes offline. | Act, with how many packs were online and when the missing one came back |
+| All packs online | The BMS charge and discharge limits. A missing pack cuts both by one pack's worth (both fall to 0 on a lost battery link). If only the discharge limit drops while the charge limit stays full, every pack is online and the BMS is limiting current on purpose, usually because the cells are cold (below about 16 °C). | Act for a missing pack or lost link, with when it came back. Info for a cold or BMS limit; Watch if it drops to a quarter or less, since that can cap the house |
 | Cell balance | Gap between the highest and lowest cell, and one-sample dips that can't be real | Watch for a dip; Watch over 100 mV, Act over 200 mV |
 | Cell voltage limits | Highest and lowest cell against 3.65 V | Watch within 20 mV of the limit, Act at it |
 | Cell temperature | Cell temperatures, and charging below freezing | Watch and Act levels in Configure |
