@@ -15,6 +15,8 @@
 | Problem | Fix |
 |---|---|
 | **The report says "error"** | The error is shown in the verdict box. Usually the Monitor Center was busy. |
+| **"list index out of range"** | Update to 0.2.1 or newer and restart Home Assistant. Older versions could fail when the inverter's log had a gap. |
+| **The battery's low time, per-leg grid voltage or heatsink details looked wrong** | Versions before 0.2.1 could be one reading off on a day with a gap in the log. Energy totals were right. Update, restart, then generate the report again. |
 | **"EG4 refused the last request. Waiting until..."** | The report is holding off on purpose, because asking too often can lock an account out. Press Generate Report after the time shown. If it keeps happening, see [[Requests to EG4]]. |
 | **"Home Assistant has no recorded history for..."** | The data source is Home Assistant history and those EG4 Web Monitor sensors are missing, turned off or left out of Recorder. Turn them on, or go back to Monitor Center export. |
 | **The first days of a 7-day report are missing** | With Home Assistant history, the report goes back only as far as Home Assistant keeps history (10 days unless you changed it). |

@@ -53,7 +53,7 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 |---|---|---|
 | Array balance | Each array against its own usual output at the same time of day, in clear sun only (MPPT1 is the reference). East and West see cloud at different times, so daily totals aren't compared | Watch when one array is under 60 % of usual for 30 minutes on two days in a row while the others hold; Info for one-day or all-together dips; No data until there are enough clear days to compare |
 | Open string | A string reading under 50 V for 30 minutes while another array is above 300 V and making over 1 kW | Act |
-| Logger gaps | Missing samples | Info for short gaps, Watch for long ones |
+| Logger gaps | Missing samples. The charts leave a break where the gap is | Info for short gaps, Watch for long ones |
 | Energy counter cross-check | Daily counters added up against the lifetime counters | OK within 0.5 % |
 
 ## How codes are judged
