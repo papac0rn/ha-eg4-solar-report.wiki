@@ -122,6 +122,8 @@ Pick **7 days** for a weekly view.
 
 Settings → Devices & services → EG4 Solar Report → **Configure**:
 
+- **Data source**: the EG4 Monitor Center log (most complete), or your Home Assistant history (asks EG4 for nothing, needs
+  EG4 Web Monitor). See [[Requests to EG4]].
 - **Weekly report**: turn it on and pick the day and time (for example Sunday 21:00).
 - **Report after a grid outage**: pick a sensor that is on while you're off-grid (the EG4 Web Monitor integration has
   one). The report runs 45 minutes after the grid returns, so EG4's cloud has time to catch up.

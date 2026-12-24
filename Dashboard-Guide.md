@@ -5,18 +5,18 @@
 The last setup screen asks where to put it: a new **Solar Report** dashboard in the sidebar, a **Solar Report tab** on a
 dashboard you already have, or nowhere. Change it any time under **Configure → Report location**.
 
-It's built only from cards that come with Home Assistant, so there is nothing else to install. From the top:
+The report card comes with the integration, so there is nothing else to install. From the top:
 
-1. **Verdict**: a green, amber or red box with the one-sentence answer and status chips
+1. **Verdict**: a green, amber or red box with the one-sentence answer, the numbered **What to do** list, and chips for
+   anything that stands out
 2. **Report controls**: period (Today or 7 days), end date, Generate Report, last run
 3. **Readout**: harvest per MPPT, house load, export, import, value, battery, grid volts, heatsink
 4. **Alarm status**: fault codes, warning codes, BMS alarms, packs online, grid events, over-voltage hours
-5. **Temperatures**: heatsinks, inverter, battery and cells, with min, typical and max
-6. **Day by day**: one row per day, with a total
-7. **Findings**: what was seen, and what to do
-8. **Seven charts**
-9. **What to do**: the numbered action list
-10. **All checks**: the 22 checks and their results
+5. **Temperatures**: heatsinks, inverter and cells (and the battery, if your inverter logs a live reading), with min, typical and max
+6. **Findings**: what was seen, and what it means
+7. **Seven charts**
+8. **Day by day**: one row per day, with a total
+9. **All checks**: the 22 checks and their results
 
 The **Create Dashboard** button (device page, under Configuration) creates or rebuilds the integration's own **Solar
 Report** dashboard, and nothing else: any user can press a button, so it never edits a dashboard you made. If your

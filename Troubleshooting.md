@@ -14,7 +14,10 @@
 
 | Problem | Fix |
 |---|---|
-| **The report says "error"** | The error is shown in the verdict box. Usually the Monitor Center was busy: wait a few minutes and press Generate Report again. |
+| **The report says "error"** | The error is shown in the verdict box. Usually the Monitor Center was busy. |
+| **"EG4 refused the last request. Waiting until..."** | The report is holding off on purpose, because asking too often can lock an account out. Press Generate Report after the time shown. If it keeps happening, see [[Requests to EG4]]. |
+| **"Home Assistant has no recorded history for..."** | The data source is Home Assistant history and those EG4 Web Monitor sensors are missing, turned off or left out of Recorder. Turn them on, or go back to Monitor Center export. |
+| **The first days of a 7-day report are missing** | With Home Assistant history, the report goes back only as far as Home Assistant keeps history (10 days unless you changed it). |
 | **"Sign in again" appears under Settings → Repairs or Devices** | Your EG4 password changed. Click it and enter the new one. |
 | **Today's report shows only part of the day** | The Monitor Center has data up to its last upload. The table shows "through HH:MM". |
 | **A report after an outage didn't run** | Check Configure: "Report after a grid outage" is on, and the off-grid sensor is picked. It runs 45 minutes after the grid returns. |

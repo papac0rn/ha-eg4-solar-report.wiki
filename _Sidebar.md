@@ -4,4 +4,5 @@
 - [[Setup Guide]]
 - [[Dashboard Guide]]
 - [[Checks Explained]]
+- [[Requests to EG4]]
 - [[Troubleshooting]]

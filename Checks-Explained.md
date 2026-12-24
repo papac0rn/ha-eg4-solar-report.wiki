@@ -6,6 +6,7 @@ Every report runs the same 22 checks. Each one is rated:
 - 🔵 **Info**: worth knowing, nothing to do
 - 🟡 **Watch**: keep an eye on it
 - 🔴 **Act**: needs attention
+- ⚪ **No data**: couldn't be checked, because the inverter or data source doesn't log it. It never counts as a pass
 
 The overall verdict is the worst rating: any Act makes the report **Act**, any Watch makes it **Watch**, otherwise it's
 **Healthy**.
@@ -33,7 +34,7 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 | Cell voltage limits | Highest and lowest cell against 3.65 V | Watch within 20 mV of the limit, Act at it |
 | Cell temperature | Cell temperatures, and charging below freezing | Watch and Act levels in Configure |
 | State of health | The BMS's SOH | Watch under 90 %, Act under 80 % |
-| Grid carrying load while the battery sits out | Big loads (9 kW or more, like an EV charger) carried by the grid | Info if the grid supplied a lot during them |
+| Grid carrying load while the battery sits out | Big loads (9 kW or more, like an EV charger) carried by the grid, and how much the battery could have given above its floor | Info if the grid supplied a lot during them |
 
 ## Inverter
 
@@ -50,7 +51,7 @@ export, and the voltage with no export, so you can tell your utility "about 248 
 
 | Check | What it looks at | Rated |
 |---|---|---|
-| Array balance | Each array against its own usual output at the same time of day, in clear sun only (MPPT1 is the reference). East and West see cloud at different times, so daily totals aren't compared | Watch when one array is under 60 % of usual for 30 minutes on two days in a row while the others hold; Info for one-day or all-together dips |
+| Array balance | Each array against its own usual output at the same time of day, in clear sun only (MPPT1 is the reference). East and West see cloud at different times, so daily totals aren't compared | Watch when one array is under 60 % of usual for 30 minutes on two days in a row while the others hold; Info for one-day or all-together dips; No data until there are enough clear days to compare |
 | Open string | A string reading under 50 V for 30 minutes while another array is above 300 V and making over 1 kW | Act |
 | Logger gaps | Missing samples | Info for short gaps, Watch for long ones |
 | Energy counter cross-check | Daily counters added up against the lifetime counters | OK within 0.5 % |
@@ -65,13 +66,16 @@ is judged:
   its own". With no reason around it, it's **Info**.
 - **Repeating (persistent):** three or more times, or lasting over 30 minutes. It gets that code's rating, usually
   Act.
+- **A pattern:** came up on three or more days in the last 30, even if each time was short. It's at least **Watch**, and
+  the report lists the dates. For example, an insulation warning on a few damp mornings. Codes that a grid event or a
+  voltage swing explains don't count. The report learns this as it runs, so the first few reports can't show a pattern.
 - **Unknown:** a code not in the table is shown as "Unknown code" and rated **Watch**. It's never ignored.
 
-The status chips at the top of the report come from the same judgement as the alarm panel, so they always agree.
+The chips at the top of the report show only what stands out. The alarm panel lists every type, including the clear ones.
 
 ## Notes
 
-Besides the checks, the report adds notes such as your overnight baseload, a morning when the battery hit its floor,
+Besides the checks, the report adds notes such as your overnight baseload, a night when the battery hit its floor,
 and a drift in one array's share of the harvest as the seasons change. Notes are Info.
 
 ## Known issues
